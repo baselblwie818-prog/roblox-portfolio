@@ -117,6 +117,11 @@ section { padding-block: 64px 8px; }
 .card.wide .pics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card.wide .pics .shot { aspect-ratio: 16 / 10; }
 .card.wide .pics.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card.wide .pics.rabbit { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr); }
+.card.wide .pics.rabbit .shot { aspect-ratio: 1 / 1; }
+.card.wide .pics.rabbit .shot.tall { aspect-ratio: 1 / 2; grid-row: span 1; }
+.card.wide .pics.rabbit .shot.rig { grid-column: 1 / -1; aspect-ratio: 2400 / 956; }
+.mosaic.sq .shot { aspect-ratio: 1 / 1; }
 .video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 3px; max-width: 100%; }
 .legend ul { margin: 0; padding-left: 20px; font-size: 15px; display: grid; gap: 4px; }
 
@@ -146,12 +151,16 @@ dialog::backdrop { background: var(--shade); }
   .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mosaic .shot:not(.main):last-child:nth-child(even) { grid-column: 1 / -1; }
   .card.wide .pics, .card.wide .pics.two { grid-template-columns: minmax(0, 1fr); }
+  .card.wide .pics.rabbit { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .card.wide .pics.rabbit .shot:nth-child(3) { grid-column: 1 / -1; }
+  .mosaic.sq { grid-template-columns: minmax(0, 1fr); }
   .vbtn.prev, .vbtn.next { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .shot:hover img { transform: none; } }
 </style>
 </head>
 <body>
+
 
 <div class="wrap">
   <header class="top">
@@ -169,7 +178,7 @@ dialog::backdrop { background: var(--shade); }
   </figure>
 
   <section aria-labelledby="maps">
-    <div class="sec-head"><h2 id="maps">Featured maps</h2><span class="eyebrow">8 builds</span></div>
+    <div class="sec-head"><h2 id="maps">Featured maps</h2><span class="eyebrow">10 builds</span></div>
 
     <article class="sheet">
       <div class="legend">
@@ -237,6 +246,26 @@ dialog::backdrop { background: var(--shade); }
 
     <article class="sheet">
       <div class="legend">
+        <span class="eyebrow kind">Dungeon map</span>
+        <h3>Greek labyrinth</h3>
+        <p>An underground ancient Greek labyrinth for a survival game where players run from a Minotaur. Eight rooms sit inside a big maze of tall corridors: a start chamber with a giant broken bust under a fallen ceiling, the Minotaur's lair with a bull idol, an oracle's shrine, a hall of statues, a dead olive court, an ossuary, a flooded cistern and a sealed final chamber.</p>
+        <dl class="specs">
+          <div><dt>Size</dt><dd>About 500 by 500 studs, 8 rooms joined by the maze</dd></div>
+          <div><dt>Kit</dt><dd>Modular walls, Doric columns and Greek key friezes on a 16 stud grid</dd></div>
+          <div><dt>Assets</dt><dd>Blender models with photo-scanned stone and statues</dd></div>
+          <div><dt>Light</dt><dd>Fire bowls and torches, with cold light falling through holes in the roof</dd></div>
+        </dl>
+      </div>
+      <div class="mosaic">
+        <button class="shot main" type="button"><img src="img/lab_statue.jpg" width="1920" height="971" loading="lazy" alt="Stone hall with Doric columns, a giant broken bust on a stepped base and light falling through a hole in the ceiling" data-cap="The start chamber with the broken bust"></button>
+        <button class="shot" type="button"><img src="img/lab_bull.jpg" width="1043" height="587" loading="lazy" alt="Bronze bull idol on a stepped altar between two fire bowls under a broken coffered ceiling" data-cap="The Minotaur's lair"></button>
+        <button class="shot" type="button"><img src="img/lab_shrine.jpg" width="1920" height="1080" loading="lazy" alt="Fire bowl on a stepped altar in a misty columned shrine" data-cap="The oracle's shrine"></button>
+        <button class="shot" type="button"><img src="img/lab_maze.jpg" width="1902" height="1070" loading="lazy" alt="The whole maze seen from above at an angle, with lit rooms between the corridors" data-cap="The whole maze from above"></button>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="legend">
         <span class="eyebrow kind">Sci-fi interior</span>
         <h3>Sci-fi rally hall</h3>
         <p>The inside of a big military spaceship. Players spawn in a lobby beside a parked gunship under maintenance, climb a grand staircase and walk an arched hallway into a rally hall with a stage, side galleries, hanging banners and sky windows.</p>
@@ -291,6 +320,23 @@ dialog::backdrop { background: var(--shade); }
         <button class="shot" type="button"><img src="img/gas_cooler.jpg" width="1833" height="1031" loading="lazy" alt="Red Route Cola ice cooler on a checkered floor" data-cap="The cola cooler"></button>
         <button class="shot" type="button"><img src="img/gas_stock.jpg" width="1833" height="1031" loading="lazy" alt="Stock room with wooden shelving full of labelled boxes and green pendant lamps" data-cap="The stock room"></button>
         <button class="shot" type="button"><img src="img/gas_office.jpg" width="1833" height="1031" loading="lazy" alt="Roll-top desk with a banker's lamp, a ledger and a radio in a wood office" data-cap="The private office"></button>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="legend">
+        <span class="eyebrow kind">Low poly interior</span>
+        <h3>Modern bedroom</h3>
+        <p>A bright modern bedroom in a clean low poly style for a roleplay game. A glass wall looks out on a pool terrace, and every piece of furniture, from the padded bed and bench to the lounge chairs, lamps and wall art, is a soft rounded Blender model instead of blocky parts.</p>
+        <dl class="specs">
+          <div><dt>Furniture</dt><dd>About 20 Blender meshes: bed, bench, chairs, rug, lamps, plants, TV wall</dd></div>
+          <div><dt>Light</dt><dd>Daylight through the glass wall plus ceiling downlights</dd></div>
+        </dl>
+      </div>
+      <div class="mosaic sq">
+        <button class="shot" type="button"><img src="img/room_wide.jpg" width="1043" height="1020" loading="lazy" alt="Bright bedroom with a padded bed, a lavender bench on a patterned rug and a glass wall onto a pool" data-cap="The bedroom"></button>
+        <button class="shot" type="button"><img src="img/room_nook.jpg" width="1043" height="1020" loading="lazy" alt="Two round lounge chairs and a side table by a glass wall looking out on a pool terrace" data-cap="The window nook"></button>
+        <button class="shot" type="button"><img src="img/room_bed.jpg" width="1043" height="1020" loading="lazy" alt="Padded bed with lamps and dark side tables under a landscape painting" data-cap="The bed wall"></button>
       </div>
     </article>
 
@@ -433,6 +479,18 @@ dialog::backdrop { background: var(--shade); }
         <span class="eyebrow">Rigged boss</span>
         <h3>Ashen Warden</h3>
         <p>An armoured boss for a boss-fight game, with a horned helm, fur mantle and two-handed greatsword. Rigged, with idle, walk and overhead slam animations.</p>
+      </article>
+
+      <article class="card wide">
+        <div class="pics rabbit">
+          <button class="shot tall" type="button"><img src="img/rabbit_full.jpg" width="700" height="1400" loading="lazy" alt="Tall thin black cartoon rabbit with a cream face, patched shorts and claw hands" data-cap="Ink rabbit: full body"></button>
+          <button class="shot" type="button"><img src="img/rabbit_open.jpg" width="1000" height="1000" loading="lazy" alt="Close-up of the rabbit with its jaw wide open showing rows of sharp teeth and a tongue" data-cap="The jaw open"></button>
+          <button class="shot" type="button"><img src="img/rabbit_face.jpg" width="1000" height="1000" loading="lazy" alt="Front close-up of the rabbit's face with big round eyes and a toothy grin" data-cap="The face"></button>
+          <button class="shot rig" type="button"><img src="img/rabbit_rig.jpg" width="2400" height="956" loading="lazy" alt="The rabbit's skeleton from the front, side and three-quarter view, and a close-up of the hand bones" data-cap="The rig: body, ears, jaw, eyes and every finger"></button>
+        </div>
+        <span class="eyebrow">Rigged creature</span>
+        <h3>Ink rabbit</h3>
+        <p>A tall cartoon horror rabbit for a Roblox game, built in Blender from a concept turnaround. Rigged with 50 bones: the jaw opens wide, the tongue, ears and fingers bend, and the eyes can turn to follow the player. Two textured parts, each under 20k triangles, with walk, chase and grab animations.</p>
       </article>
 
       <article class="card wide">
