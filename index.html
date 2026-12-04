@@ -122,6 +122,8 @@ section { padding-block: 64px 8px; }
 .card.wide .pics.rabbit .shot.tall { aspect-ratio: 1 / 2; grid-row: span 1; }
 .card.wide .pics.rabbit .shot.rig { grid-column: 1 / -1; aspect-ratio: 2400 / 956; }
 .mosaic.sq .shot { aspect-ratio: 1 / 1; }
+.card.wide .pics.short .shot, .card.wide .pics.short .video { aspect-ratio: 3 / 4; }
+.card.wide .pics.short .video { object-fit: cover; }
 .video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 3px; max-width: 100%; }
 .legend ul { margin: 0; padding-left: 20px; font-size: 15px; display: grid; gap: 4px; }
 
@@ -154,6 +156,8 @@ dialog::backdrop { background: var(--shade); }
   .card.wide .pics.rabbit { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .card.wide .pics.rabbit .shot:nth-child(3) { grid-column: 1 / -1; }
   .mosaic.sq { grid-template-columns: minmax(0, 1fr); }
+  .card.wide .pics.short { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card.wide .pics.short .video { grid-column: 1 / -1; }
   .vbtn.prev, .vbtn.next { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .shot:hover img { transform: none; } }
@@ -498,6 +502,17 @@ dialog::backdrop { background: var(--shade); }
         <span class="eyebrow">Animation</span>
         <h3>Boss cutscene</h3>
         <p>A 20 second boss intro with 11 shots, camera work and sound. Press play, the video has audio.</p>
+      </article>
+
+      <article class="card wide">
+        <div class="pics short">
+          <video class="video" controls preload="none" playsinline poster="img/giant_poster.jpg" src="img/giant_short.mp4" aria-label="Cinematic short, 9 seconds"></video>
+          <button class="shot" type="button"><img src="img/giant_crowd.jpg" width="1080" height="1440" loading="lazy" alt="Eye level inside a huge crowd of blocky avatars walking backward toward the camera under a blue sky" data-cap="Inside the crowd: everyone walks backward"></button>
+          <button class="shot" type="button"><img src="img/giant_step.jpg" width="1080" height="1440" loading="lazy" alt="A towering thin giant lifting one foot over a small walled town, with a sea of tiny avatars in front" data-cap="The giant lifts its foot over the town"></button>
+        </div>
+        <span class="eyebrow">Cinematic short</span>
+        <h3>The giant's step</h3>
+        <p>A 9 second vertical short for YouTube, filmed as one unbroken FPV drone shot and rendered in Blender. 66,000 blocky avatars walk backward in front of a 770 metre giant, then the giant takes one step and lands on a walled town, throwing up a wave of dust. Realistic sky, clouds and haze, with yellow word-by-word captions. Shown here without the voiceover.</p>
       </article>
 
       <article class="card wide">
