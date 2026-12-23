@@ -117,6 +117,8 @@ section { padding-block: 64px 8px; }
 .card.wide .pics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card.wide .pics .shot { aspect-ratio: 16 / 10; }
 .card.wide .pics.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card.wide .pics.one { grid-template-columns: minmax(0, 760px); }
+.card.wide .pics.one .shot { aspect-ratio: 1920 / 1500; }
 .card.wide .pics.rabbit { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr); }
 .card.wide .pics.rabbit .shot { aspect-ratio: 1 / 1; }
 .card.wide .pics.rabbit .shot.tall { aspect-ratio: 1 / 2; grid-row: span 1; }
@@ -413,31 +415,6 @@ dialog::backdrop { background: var(--shade); }
 
     <article class="sheet">
       <div class="legend">
-        <span class="eyebrow kind">Sword simulator · in progress</span>
-        <h3>Sword Summit</h3>
-        <p>A sword simulator I'm building on Roblox. Players start in Summit Keep, a castle courtyard with a pet hatchery, shop booths and a leaderboard, then head out to the stages. Rock Ridge is a floating mountain stage above the clouds:</p>
-        <ul>
-          <li>winding streams with flowing ripples and a waterfall off the cliff</li>
-          <li>a gorge crossed by a rope bridge</li>
-          <li>a crystal grove, a golem quarry, and sky islands to jump across</li>
-        </ul>
-        <dl class="specs">
-          <div><dt>Lobby</dt><dd>Summit Keep: castle gate, sword plaza, hatchery, booths, leaderboard</dd></div>
-          <div><dt>Combat</dt><dd>Bosses on every stage with their own specials, monster patrols, player skills on Q, F and R</dd></div>
-          <div><dt>Models</dt><dd>Skeleton King and Rock Golems rigged with their own fight animations</dd></div>
-        </dl>
-      </div>
-      <div class="mosaic two ss">
-        <button class="shot main" type="button"><img src="img/keep_aerial.jpg" width="1043" height="795" loading="lazy" alt="Castle courtyard lobby with towers, a sword monument, a hatchery and market booths, with stages behind" data-cap="Summit Keep, the lobby, with the stages behind it"></button>
-        <button class="shot" type="button"><img src="img/keep_gate.jpg" width="1043" height="795" loading="lazy" alt="Castle gate with a Sword Summit sign, banners, bunting and lanterns" data-cap="The keep gate where players spawn"></button>
-        <button class="shot" type="button"><img src="img/ss_world2.jpg" width="1600" height="900" loading="lazy" alt="A floating mountain stage with a winding stream, a summit with waterfalls and sky islands" data-cap="Rock Ridge from the air: the winding stream, the gorge, the summit falls, the crystal grove and the sky islands"></button>
-        <button class="shot" type="button"><img src="img/ss_cascade.jpg" width="1600" height="900" loading="lazy" alt="Waterfalls cascading down grass terraces into a lily pond that feeds a stream" data-cap="The summit falls cascading into the lily pond and the stream"></button>
-        <button class="shot" type="button"><img src="img/ss_king.jpg" width="1600" height="900" loading="lazy" alt="Skeleton King boss with a crown and greatsword in an arena" data-cap="The Skeleton King boss in his arena"></button>
-      </div>
-    </article>
-
-    <article class="sheet">
-      <div class="legend">
         <span class="eyebrow kind">64-player war · in progress</span>
         <h3>Ashgrad</h3>
         <p>A WW2 city battle for 64 players that I'm building on Roblox. Tanks and infantry fight street by street through a city in a late-winter thaw. Tank rounds blow holes in the walls, floors fall and whole houses collapse into rubble. Soldiers can go inside the houses and fight from the windows.</p>
@@ -538,9 +515,8 @@ dialog::backdrop { background: var(--shade); }
       </article>
 
       <article class="card wide">
-        <div class="pics two">
+        <div class="pics one">
           <button class="shot" type="button"><img src="img/pets_sheet8.jpg" width="1920" height="1500" loading="lazy" alt="Sheet of eight voxel pets: cat, pup, fox, turtle, seal, panda, lion and crowned cat, each labelled with its egg" data-cap="Legendary voxel pets: all eight, by egg"></button>
-          <button class="shot" type="button"><img src="img/pets_followers.jpg" width="1598" height="780" loading="lazy" alt="Fox, panda and lion pets following the player in a Roblox lobby" data-cap="In game: the pets following the player"></button>
         </div>
         <span class="eyebrow">Rigged pets</span>
         <h3>Legendary voxel pets</h3>
